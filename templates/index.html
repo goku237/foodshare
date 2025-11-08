@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero text-center text-white">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="display-4 fw-bold">Connect Food to the Needy</h1>
+    <p class="lead mb-4">Join our mission to eliminate food waste and feed those in need. Every meal shared is a life touched.</p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('share_food') }}" class="btn btn-light btn-lg">Share Food</a>
+      <a href="{{ url_for('donate_food') }}" class="btn btn-warning btn-lg text-white">Donate Now</a>
+    </div>
+
+    <div class="stats row mt-5 justify-content-center">
+      <div class="col-md-3 stat-card p-4 m-2">
+        <div class="stat-icon">👥</div>
+        <h3>{{ stats.orphans }}+</h3>
+        <div>Orphanages Connected</div>
+      </div>
+      <div class="col-md-3 stat-card p-4 m-2">
+        <div class="stat-icon">📍</div>
+        <h3>{{ stats.slums }}+</h3>
+        <div>Slum Areas Reached</div>
+      </div>
+      <div class="col-md-3 stat-card p-4 m-2">
+        <div class="stat-icon">🍽️</div>
+        <h3>{{ stats.meals }}+</h3>
+        <div>Meals Shared</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

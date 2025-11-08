@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-4">Slum Area Support</h2>
+<p class="text-center text-muted mb-5">Government-verified slum areas where your food can make a real difference.</p>
+<div class="row">
+  {% for a in areas %}
+  <div class="col-md-6 mb-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ a.name }}</h5>
+        <p class="mb-1">Approximate People: {{ a.people }}</p>
+        <p class="mb-1">NGO: {{ a.ngo }}</p>
+        <p class="mb-1">Phone: {{ a.phone }}</p>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <a class="btn btn-success me-2" href="#">View on Maps</a>
+        <a class="btn btn-warning text-white" href="#">Contact NGO</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

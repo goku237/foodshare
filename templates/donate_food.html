@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="mb-3 text-center">Donate Food</h2>
+    <p class="text-muted text-center">Celebrate special occasions by donating food to orphanages and slum areas.</p>
+    <form method="post">
+      <div class="mb-3"><label>Your Name</label><input name="name" class="form-control"></div>
+      <div class="mb-3"><label>Contact Number</label><input name="contact" class="form-control" placeholder="+91"></div>
+      <div class="mb-3"><label>Occasion</label><input name="occasion" class="form-control" placeholder="e.g., Birthday"></div>
+      <div class="mb-3"><label>Donate To</label>
+        <select name="donate_to" class="form-select">
+          <option>Orphanage</option><option>Slum Area</option><option>Community Kitchen</option>
+        </select>
+      </div>
+      <div class="mb-3"><label>Preferred Location (Optional)</label><input name="location" class="form-control"></div>
+      <div class="mb-3"><label>Message (Optional)</label><textarea name="message" class="form-control"></textarea></div>
+      <button class="btn btn-warning w-100 text-white">Submit Donation Request</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

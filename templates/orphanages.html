@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-4">Nearby Orphanages</h2>
+<p class="text-center text-muted mb-5">Connect with verified orphanages in your area. Every meal counts!</p>
+<div class="row">
+  {% for home in homes %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ home.name }}</h5>
+        <p class="mb-1"><small class="text-muted">📍 {{ home.address }}</small></p>
+        <p class="mb-1">Total Members: {{ home.members }}</p>
+        <p class="mb-1">Phone: {{ home.phone }}</p>
+        <p class="mb-1">Hours: {{ home.hours }}</p>
+        <p class="mb-0">Veg: {{ home.veg }} &nbsp; Non-Veg: {{ home.nonveg }}</p>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <a class="btn btn-success me-2" href="#">Directions</a>
+        <a class="btn btn-warning text-white" href="tel:{{ home.phone }}">Contact</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
